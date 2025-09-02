@@ -1,0 +1,178 @@
+/* Container */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eef6ff, #fdfdfd);
+  font-family: 'Poppins', sans-serif;
+  padding: 1rem;
+  overflow-x: hidden;
+}
+
+/* Main Section */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Title */
+.title {
+  margin-bottom: 1.5rem;
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #0077b6, #00b4d8, #90e0ef);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  animation: slideDown 0.6s ease-out;
+}
+
+/* Grid */
+.schoolGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+/* Card */
+.schoolCard {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 180, 216, 0.2);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  animation: scaleIn 0.5s ease forwards;
+}
+
+.schoolCard:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Image */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  padding-bottom: 65%;
+  background: linear-gradient(135deg, #dceeff, #f0faff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.schoolImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.schoolCard:hover .schoolImage {
+  transform: scale(1.08);
+}
+
+/* Details */
+.schoolDetails {
+  padding: 1.5rem;
+  flex-grow: 1;
+  transition: background 0.3s ease;
+}
+
+.schoolCard:hover .schoolDetails {
+  background: rgba(240, 248, 255, 0.6);
+}
+
+.schoolName {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+  color: #1d3557;
+  font-weight: 600;
+}
+
+.schoolLocation {
+  font-size: 1rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+/* View Button */
+.viewButton {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(90deg, #00b4d8, #0096c7);
+  border-radius: 30px;
+  text-align: center;
+  text-decoration: none;
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: all 0.4s ease;
+  animation: pulse 2s infinite;
+}
+
+.schoolCard:hover .viewButton {
+  bottom: 15px;
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 1rem;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+  .schoolName {
+    font-size: 1.3rem;
+  }
+}
