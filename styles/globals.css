@@ -7,8 +7,8 @@ body {
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   line-height: 1.6;
   font-size: 18px;
-  color: #333; /* Dark gray text */
-  background-color: #f4f7f6; /* Light gray background */
+  color: #333333; 
+  background-color: #f4f7f6;
 }
 
 * {
@@ -20,4 +20,3 @@ a {
   text-decoration: none;
 }
 
-/* You can add more global styles here if needed */

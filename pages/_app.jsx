@@ -1,5 +1,4 @@
-import '../styles/globals.css'; // Import your global CSS here
-
+import '../styles/globals.css'; 
 function MyApp({ Component, pageProps }) {
   return <Component {...pageProps} />;
 }
